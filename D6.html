@@ -87,6 +87,8 @@
       const changeTitle = function () {
         document.querySelector("h1").textContent = "Il titolo è stato cambiato!"
       }
+      changeTitle()
+
 
       /* ESERCIZIO 2
        Scrivi una funzione per aggiungere al titolo della pagina una classe "myHeading"
@@ -100,17 +102,36 @@
        Scrivi una funzione che cambi il testo dei p figli di un div
       */
 
-      const changePcontent = function () {
+      const changePcontent = function (newText) {
         const paragraphs = document.querySelectorAll("div > p")
         paragraphs.forEach((paragraph) => {
         paragraph.textContent = newText
      })
+     }
+     changePcontent ("Il testo è stato cambiato!")
 
-      /* ESERCIZIO 4
+     /* potrebbe essere scritta anche in questo modo, con un ciclo for;
+      /* const changePcontent = function (newText) {
+          const paragraphs = document.querySelectorAll("div > p")
+          for (let i = 0; i < paragraphs.length; i++) {
+            paragraphs[i].textContent = newText
+          }
+        }
+
+
+      /* ESERCIZIO 4 
        Scrivi una funzione che cambi la proprietà href di ogni link (tranne quello nel footer) con il valore https://www.google.com
       */
 
-      const changeUrls = function () {}
+      const changeUrls = function () {
+        const links = document.querySelectorAll("a:not(footer a)")
+        links.forEach((link) => {
+          link.href = "https://www.google.com"
+          link.textContent = "Questo link porta a Google"
+        })
+        
+      }
+      changeUrls()
 
       /* ESERCIZIO 5
        Scrivi una funzione che aggiunga un nuovo elemento lista alla seconda lista non ordinata
@@ -175,4 +196,3 @@
     </script>
   </body>
 </html>
-}
